@@ -135,8 +135,8 @@ export async function handleChatRequest(
 
   const conversation = messages
     .map((message) => {
-      const speaker = message["role"] === "user" ? "Visitor" : "Assistant";
-      return `${speaker}: ${message["content"].trim()}`;
+      const speaker = message.role === "user" ? "Visitor" : "Assistant";
+      return `${speaker}: ${message.content.trim()}`;
     })
     .join("\n\n");
 
@@ -216,4 +216,3 @@ export async function handleChatRequest(
     );
   }
 }
-
