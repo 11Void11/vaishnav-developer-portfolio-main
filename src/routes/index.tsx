@@ -342,7 +342,7 @@ function PortfolioPage() {
           </motion.figure>
 
           <motion.h1
-            className="rd-headline"
+            className="rd-headline "
             initial={reduceMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
@@ -375,6 +375,10 @@ function PortfolioPage() {
             </a>
           </motion.div>
         </div>
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20" aria-hidden="true">
+          <div className=" h-4" />
+        </div>
       </section>
 
       {/* ───────── Tech strip (logo row) ───────── */}
@@ -403,7 +407,7 @@ function PortfolioPage() {
             What's your <span className="text-rd-lime">problem</span>?
           </SectionHeading>
 
-          <div className="rd-panel hidden md:block">
+          <div className="rd-panel  hidden md:block">
             <div className="rd-tabs" role="tablist" aria-label="Projects">
               {portfolio.projects.map((item, index) => (
                 <button
@@ -427,7 +431,7 @@ function PortfolioPage() {
       </section>
 
       {/* ───────── About ───────── */}
-      <section className="bg-rd-deep py-16 md:py-24" id="about">
+      <section className="bg-rd-deep  py-16 md:py-24" id="about">
         <div className="rd-container grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <span className="rd-label">About</span>
@@ -474,7 +478,7 @@ function PortfolioPage() {
             {portfolio.experience.map((item) => (
               <article
                 key={item.company}
-                className={`rd-card rd-experience-card flex flex-col p-8 md:p-10 ${item.company.toLowerCase().includes("beau roi") ? "rd-experience-card-beau-roi" : ""
+                className={`rd-card rd-experience-card  flex flex-col p-8 md:p-10 ${item.company.toLowerCase().includes("beau roi") ? "rd-experience-card-beau-roi" : ""
                   }`}
               >
                 <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
@@ -545,7 +549,7 @@ function PortfolioPage() {
       </section>
 
       {/* ───────── Contact ───────── */}
-      <section className="bg-rd-deep py-20 md:py-28" id="contact">
+      <section className="bg-rd-deep  py-20 md:py-28" id="contact">
         <div className="rd-container text-center">
           <h2 className="font-sans text-[clamp(34px,5.4vw,80px)] font-bold uppercase leading-[1.02] tracking-[-0.03em]">
             Let's build something meaningful.
@@ -1057,7 +1061,7 @@ function ProblemStack() {
               data-line={index < active}
             >
               <span className="rd-problem-dot" aria-hidden="true" />
-              <article className="rd-problem-card">
+              <article className="rd-problem-card  overflow-hidden">
                 <span className="rd-label">
                   {item.category}
                   {item.badge ? ` · ${item.badge}` : ""}

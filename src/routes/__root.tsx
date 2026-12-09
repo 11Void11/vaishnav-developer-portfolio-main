@@ -1,3 +1,5 @@
+import Snowflake from "../components/ui/SeasonalSnow";
+import networkRobotSvg from "../assets/network-reconnecting-robot.svg?raw";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -11,6 +13,7 @@ import {
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import SeasonalSnow from "../components/ui/SeasonalSnow";
 
 function SystemPageBackground() {
   return <div className="rd-system-page-grid" aria-hidden="true" />;
@@ -196,11 +199,9 @@ function NetworkStatusBoundary({ children }: { children: ReactNode }) {
           <SystemPageBackground />
           <section className="rd-system-page-content">
             <img
-              src="/assets/errors/network-reconnecting-robot.svg"
+              src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(networkRobotSvg)}`}
               alt="Robot showing a network reconnection symbol"
               className="rd-system-page-robot"
-              loading="eager"
-              decoding="async"
             />
             <div className="rd-system-page-copy">
               <span className="rd-system-page-label">CONNECTION LOST</span>
@@ -270,6 +271,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <NetworkStatusBoundary>
+        <SeasonalSnow />
         <Outlet />
       </NetworkStatusBoundary>
     </QueryClientProvider>
