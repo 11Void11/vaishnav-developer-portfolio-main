@@ -224,6 +224,40 @@ function NetworkStatusBoundary({ children }: { children: ReactNode }) {
   );
 }
 
+
+/* Branded loading screen: shows briefly while the page settles, never
+   blocks for long (hard cap ~1s), skipped for reduced-motion visitors. */
+function PageLoader() {
+  const [gone, setGone] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setGone(true);
+      return;
+    }
+    const leave = window.setTimeout(() => setLeaving(true), 750);
+    const remove = window.setTimeout(() => setGone(true), 1250);
+    return () => {
+      window.clearTimeout(leave);
+      window.clearTimeout(remove);
+    };
+  }, []);
+
+  if (gone) return null;
+  return (
+    <div className={`rd-loader${leaving ? " rd-loader-leaving" : ""}`} aria-hidden="true">
+      <div className="rd-loader-grid" />
+      <div className="rd-loader-center">
+        <span className="rd-loader-logo">vaishnav</span>
+        <span className="rd-loader-tag">web · ai · systems</span>
+        <span className="rd-loader-bar"><i /></span>
+        <span className="rd-loader-status">building the experience…</span>
+      </div>
+    </div>
+  );
+}
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -231,10 +265,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#091a23" },
       { title: "Vaishnav K | Software Engineer & AI/ML Developer" },
-      { name: "description", content: "Backend systems. AI that shows its work. ClearPitch on AWS, a from-scratch Redis-style store, explainable RAG, and more." },
+      { name: "description", content: "Whatever you need built, I build it — web, AI, backend systems, cloud. ClearPitch live on AWS, a from-scratch Redis-style store, explainable RAG, and more." },
       { name: "author", content: "Vaishnav K" },
       { property: "og:title", content: "Vaishnav K | Software Engineering Portfolio" },
-      { property: "og:description", content: "Backend systems. AI that shows its work. ClearPitch on AWS, a from-scratch Redis-style store, explainable RAG, and more." },
+      { property: "og:description", content: "Whatever you need built, I build it — web, AI, backend systems, cloud. ClearPitch live on AWS, a from-scratch Redis-style store, explainable RAG, and more." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -269,6 +303,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <NetworkStatusBoundary>
+        <PageLoader />
         <Outlet />
       </NetworkStatusBoundary>
     </QueryClientProvider>

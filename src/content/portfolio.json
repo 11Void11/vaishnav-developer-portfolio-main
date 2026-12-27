@@ -8,9 +8,9 @@
     },
     "heading": "Learn by building. Ship what matters.",
     "paragraphs": [
-      "I'm a third-year B.Tech student in Electronics and Communication Engineering (Data Science) at SRM Institute of Science and Technology, Ramapuram. CGPA 9.55. I spend most of my time where software meets the physical world: sensors, grids, vehicles, air.",
+      "I'm a third-year B.Tech student in Electronics and Communication Engineering (Data Science) at SRM Ramapuram, CGPA 9.55. I build across the whole stack — interfaces people enjoy, APIs that hold up, AI that explains itself, and the cloud plumbing underneath. Sensors, grids, vehicles, air: if it produces data, I can probably build the product around it.",
       "My rule for projects is simple — if I can't explain where a number came from, I don't ship the number. That's why ClearPitch shows sensor age and distance next to every AQI estimate, why my fault-diagnosis pipeline retrieves its reasoning instead of just outputting a label, and why the honest limitations are written on the project cards below, not buried.",
-      "Under the hood I like the unglamorous parts: hash tables, TTLs, TCP sockets, schema validation, least-privilege IAM, publish gates that refuse bad data. That's the work that decides whether a demo survives contact with reality."
+      "Recruiters ask what my lane is. Honestly? Shipping. Frontend polish, backend rigor, ML pipelines, DevOps, automation — I've done each in production or in public, and I learn the next tool the week the problem needs it. The unglamorous parts are my favourite: schema validation, least-privilege IAM, publish gates that refuse bad data. That's what decides whether a demo survives contact with reality."
     ]
   },
   "certifications": [
@@ -41,8 +41,8 @@
     }
   ],
   "contact": {
-    "body": "An internship, a backend that needs to stop falling over, an ML pipeline that should explain itself — my inbox is open and I reply like a person, not a funnel.",
-    "heading": "Got a system to build?"
+    "body": "Internship, role, or a product that needs building end to end — my inbox is open. I reply fast, and I ship faster.",
+    "heading": "Let's build the thing."
   },
   "experience": [
     {
@@ -85,11 +85,11 @@
   "hero": {
     "eyebrow": "Vaishnav K · B.Tech ECE (Data Science), SRM Ramapuram · Class of 2028",
     "headlineLines": [
-      "Backend systems.",
-      "AI that shows",
-      "its work."
+      "Whatever you need",
+      "built, I build it.",
+      "Web · AI · Systems"
     ],
-    "introduction": "I write C++ storage engines, ship AWS backends, and build ML pipelines that tell you how much to trust them. Two internships, seven projects below — and every claim on this page points at something you can open, run, or read.",
+    "introduction": "Web apps, AI products, backends, data pipelines, cloud deployments — I don't fit in one box, and that's the point. Two internships, seven projects, two of them live right now. Give me the problem; I'll figure out the stack.",
     "stats": [
       {
         "label": "CGPA / 10",
@@ -140,7 +140,7 @@
     }
   ],
   "personal": {
-    "availability": "Open to software engineering and AI/ML internships and roles.",
+    "availability": "Open to software engineering, AI/ML, and product-building roles.",
     "email": "vaishnav.ack@gmail.com",
     "github": "https://github.com/11Void11",
     "linkedin": "https://www.linkedin.com/in/vaishnav-ack",
@@ -148,7 +148,7 @@
     "phone": "8891195880",
     "resumeFilename": "Vaishnav_K_Resume.pdf",
     "resumePath": "/assets/resume/Vaishnav_K_Resume.pdf",
-    "role": "Software Engineer & AI/ML Developer"
+    "role": "Software Engineer — Web, AI & Systems"
   },
   "projects": [
     {
