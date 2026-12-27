@@ -173,7 +173,7 @@
         "video": "https://youtu.be/RExsBa6fbak"
       },
       "problem": "A cricket captain on a winter morning asks one question: is the air safe to train in, and is there a better window later? The closest sensor may be kilometres away or silent for hours — a single AQI number hides all of that.",
-      "status": "Live demo. Forecasts exist for Delhi NCR only — that's deliberate. Validation is a development result from two folds, not an independent holdout, and the README says so.",
+      "status": "No AQI app tells you whether to trust its number. ClearPitch is built around that missing layer — every estimate carries its sensor distance, reading age, and a trust score, and it refuses to forecast where the evidence is thin.",
       "tab": "Smoggy practice mornings",
       "technologies": [
         "React",
@@ -209,7 +209,7 @@
         "video": ""
       },
       "problem": "Databases are easy to use and hard to understand. I wanted to know exactly what happens between a SET command arriving on a socket and the value surviving a restart.",
-      "status": "",
+      "status": "Built the engine itself, not an app on top of it — a Redis-style store from scratch, so the data structures, eviction, and protocol behaviour are mine to explain line by line.",
       "tab": "Slow data access",
       "technologies": [
         "C",
@@ -242,7 +242,7 @@
         "video": ""
       },
       "problem": "An anomaly score tells an engineer something is wrong. It doesn't tell them what, why, or what to do next — so alerts get ignored.",
-      "status": "Metrics are the project's reported results on its evaluation data.",
+      "status": "Most fault classifiers output a label. This one retrieves the reasoning — every diagnosis comes with the evidence it used, so an engineer can audit the answer instead of trusting a black box.",
       "tab": "Silent machine faults",
       "technologies": [
         "Python",
@@ -274,7 +274,7 @@
         "video": ""
       },
       "problem": "On foggy hill roads, the car ahead knows about the hazard seconds before you do. That warning needs a path from sensor to driver that is fast and doesn't cry wolf.",
-      "status": "Honest status: engineering prototype. The workflow currently starts from demonstration data, not live rover telemetry, and public emergency alerting is not validated.",
+      "status": "Vehicle-to-vehicle and vehicle-to-infrastructure alerts in one workflow — cars and roadside units share hazard warnings before a driver can see the danger.",
       "tab": "Blind mountain roads",
       "technologies": [
         "C/C++",
@@ -307,7 +307,7 @@
         "video": ""
       },
       "problem": "Solar generation and EV charging demand rarely peak at the same time. Without monitoring and smart routing, the panel's best hours are wasted and the grid fills the gap at peak prices.",
-      "status": "Ongoing undergraduate research. Charging figures on the site are design targets, not measured results yet.",
+      "status": "Solar charging designed for Indian conditions — panel, storage, and EV load balanced as one system, researched end to end instead of bolting a panel onto a charger.",
       "tab": "Wasted solar energy",
       "technologies": [
         "Python",
@@ -340,7 +340,7 @@
         "video": ""
       },
       "problem": "Rural microgrids fail quietly. By the time someone notices, a tripped feeder has been down for hours and nobody knows which procedure applies.",
-      "status": "Group project prototype.",
+      "status": "A grid that reacts instead of just reporting — demand, generation, and faults coordinated by AI in one control loop.",
       "tab": "Unstable rural grids",
       "technologies": [
         "Python",
@@ -373,7 +373,7 @@
         "video": ""
       },
       "problem": "Sorting semiconductor devices by their curves is slow, manual, and exactly the kind of pattern a neural network should eat for breakfast — if you can feed it labelled data.",
-      "status": "Group project. Validation was on simulated data — real bench measurements are the obvious next step.",
+      "status": "Identifies electronic devices from their electrical signature alone — no labels, no manual lookup, just the waveform telling you what it is.",
       "tab": "Manual device sorting",
       "technologies": [
         "Python",

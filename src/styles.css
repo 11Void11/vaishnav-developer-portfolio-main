@@ -3306,3 +3306,37 @@ body, .rd-admin, .rd-chat-panel, .rd-chat-greeting, .rd-resume, .rd-case {
 @media (max-width: 1023px) {
   .rd-hero-photo { width: min(380px, 92vw); }
 }
+
+/* ── v3.9: deck alignment + novelty strip ── */
+.rd-deck-meta {
+  display: flex; align-items: center; gap: 14px; flex-wrap: nowrap;
+  min-height: 34px;
+}
+.rd-deck-index { margin-top: 0; flex: none; }
+.rd-deck-meta .rd-label {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  line-height: 1.4;
+}
+.rd-live-pill { flex: none; white-space: nowrap; }
+.rd-deck-headline { margin-top: 18px; }
+.rd-deck-title { margin-top: 10px; }
+.rd-deck-desc { margin-top: 12px; }
+.rd-deck-novelty {
+  margin-top: 18px; padding: 14px 16px; border-radius: 12px;
+  background: rgba(220, 255, 30, 0.06);
+  border-left: 3px solid var(--accent, var(--color-rd-lime));
+  font-size: 14.5px; line-height: 1.6; color: var(--color-rd-sub);
+}
+.rd-deck-novelty span {
+  display: block; margin-bottom: 5px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--accent, var(--color-rd-lime));
+}
+.rd-deck-points { margin-top: 18px; }
+.rd-deck-actions { margin-top: 20px; }
+.rd-deck-stack { margin-top: 18px; padding-top: 16px; }
+@media (max-width: 900px) {
+  .rd-deck-meta { flex-wrap: wrap; row-gap: 8px; }
+  .rd-deck-meta .rd-label { white-space: normal; }
+  .rd-deck-copy { margin-top: 18px; }
+}

@@ -113,7 +113,7 @@ function DeckCard({
           {String(index + 1).padStart(2, "0")}
         </span>
         <div className="rd-deck-copy">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="rd-deck-meta">
             <span className="rd-deck-index">
               {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
             </span>
@@ -130,6 +130,12 @@ function DeckCard({
           <h3 className="rd-deck-headline">{project.headline}</h3>
           <p className="rd-deck-title">{project.title}</p>
           <p className="rd-deck-desc">{project.description}</p>
+          {project.status && (
+            <p className="rd-deck-novelty">
+              <span>Novelty</span>
+              {project.status}
+            </p>
+          )}
           <ul className="rd-points rd-deck-points">
             {project.highlights.slice(0, 3).map((highlight) => (
               <li key={highlight}>{highlight}</li>

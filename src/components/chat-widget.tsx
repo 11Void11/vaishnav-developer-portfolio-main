@@ -49,7 +49,7 @@ function localAnswer(question: string): string {
   if (project) {
     return `${project.title}: ${project.description} Stack: ${project.technologies.join(", ")}.${
       project.links.live ? ` Live at ${project.links.live}` : ""
-    }${project.status ? ` Honest status: ${project.status}` : ""}`;
+    }${project.status ? ` Novelty: ${project.status}` : ""}`;
   }
   if (/skill|stack|technolog|language|know/.test(q)) {
     return `His skills, with receipts: ${skills

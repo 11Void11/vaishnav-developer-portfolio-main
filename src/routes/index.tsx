@@ -387,7 +387,7 @@ function PortfolioPage() {
               </ul>
               {caseStudy.status && (
                 <p className="rd-status-note">
-                  <span className="rd-label rd-label-mute">Honest status</span><br />{caseStudy.status}
+                  <span className="rd-label rd-label-mute">Novelty</span><br />{caseStudy.status}
                 </p>
               )}
               <p className="rd-stack mt-6 border-t border-rd-line pt-5">{caseStudy.technologies.join(" · ")}</p>

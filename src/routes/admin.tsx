@@ -430,7 +430,7 @@ function AdminPage() {
               <Field label="How it works (case study)">
                 <textarea rows={5} value={project.architecture} onChange={(e) => mutate((d) => { d.projects[selected]!.architecture = e.target.value; })} />
               </Field>
-              <Field label="Honest status (limits, caveats — shown in case study)">
+              <Field label="Novelty (what makes this project new — shown on card & case study)">
                 <textarea rows={2} value={project.status} onChange={(e) => mutate((d) => { d.projects[selected]!.status = e.target.value; })} />
               </Field>
 
