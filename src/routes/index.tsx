@@ -472,7 +472,6 @@ function Hero({ reduceMotion, onOpenResume }: { reduceMotion: boolean; onOpenRes
         </motion.div>
 
         <motion.figure className="rd-hero-photo"
-          style={reduceMotion ? {} : { y: artY }}
           initial={reduceMotion ? false : { opacity: 0, y: 50, rotate: 3 }}
           animate={{ opacity: 1, y: 0, rotate: 0 }}
           transition={{ duration: 1, delay: 0.25, ease: EASE }}>

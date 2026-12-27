@@ -3140,3 +3140,47 @@ body, .rd-admin, .rd-chat-panel, .rd-chat-greeting, .rd-resume, .rd-case {
   width: 58px; height: 58px; background: transparent; font-size: 26px;
 }
 .rd-chat-fab-shrunk .rd-chat-fab-label { display: none; }
+
+/* ── v3.4: headline bulletproof, marquee vignette, stats band ── */
+.rd-hero .rd-headline { font-size: clamp(25px, 7.15cqi, 62px); }
+.rd-hero .rd-line-mask { overflow: visible; padding-bottom: 0.04em; }
+.rd-hero-photo:hover .rd-hero-photo-frame { transform: rotate(1.6deg); }
+.rd-hero-photo:hover .rd-hero-photo-frame img { transform: none; }
+.rd-hero-photo-shine { display: none; }
+.rd-hero-photo-frame { transition: none; }
+
+/* Redis-style vignette on both ends of the auto-scrolling strip */
+.rd-marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+}
+
+/* Stats: editorial band, not a generated card row */
+.rd-hero-stats {
+  margin-top: 40px; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--color-rd-line);
+  border-bottom: 1px solid var(--color-rd-line);
+}
+.rd-hero-stats > div {
+  padding: 18px 18px 16px 0; position: relative;
+}
+.rd-hero-stats > div + div {
+  border-left: 1px solid rgba(29, 58, 73, 0.65); padding-left: 18px;
+}
+.rd-hero-stats dd {
+  font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 700; line-height: 1; color: #fff;
+}
+.rd-hero-stats > div:nth-child(1) dd { color: var(--color-rd-lime); }
+.rd-hero-stats > div:nth-child(4) dd { color: var(--color-rd-red); }
+.rd-hero-stats dt {
+  margin-top: 8px; font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-rd-mute);
+  line-height: 1.5;
+}
+@media (max-width: 640px) {
+  .rd-hero-stats { grid-template-columns: 1fr 1fr; }
+  .rd-hero-stats > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .rd-hero-stats > div:nth-child(n+3) { border-top: 1px solid rgba(29, 58, 73, 0.65); }
+}
