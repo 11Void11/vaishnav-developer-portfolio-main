@@ -288,11 +288,14 @@ export async function handleChatRequest(
 
   try {
     let geminiResponse: Response | undefined;
+    let firstGeminiError = "";
     for (const model of [
       "gemini-2.5-flash",
+      "gemini-2.5-flash-lite",
       "gemini-2.0-flash",
+      "gemini-2.0-flash-lite",
       "gemini-flash-latest",
-      "gemini-1.5-flash",
+      "gemini-flash-lite-latest",
     ]) {
       geminiResponse = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
@@ -314,6 +317,11 @@ export async function handleChatRequest(
         },
       );
       if (geminiResponse.ok) break;
+      if (!firstGeminiError) {
+        firstGeminiError = `${model} ${geminiResponse.status}: ${(
+          await geminiResponse.clone().text().catch(() => "")
+        ).slice(0, 220)}`;
+      }
       console.error(
         "Gemini model",
         model,
@@ -330,7 +338,7 @@ export async function handleChatRequest(
       return jsonResponse(
         {
           error: "I couldn't generate a reply. Please try again.",
-          detail: `Gemini ${geminiResponse?.status ?? "no response"}: ${detail}`,
+          detail: firstGeminiError || `Gemini ${geminiResponse?.status ?? "no response"}: ${detail}`,
         },
         502,
       );

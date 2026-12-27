@@ -3374,3 +3374,20 @@ html, body { overflow-x: clip; max-width: 100%; }
   .rd-hero .rd-headline { font-size: clamp(24px, 8.2vw, 40px); }
   .rd-banner { font-size: 13px; padding-inline: 14px; text-align: center; }
 }
+
+/* ── v4.1: phone chat size, eyebrow hidden, build-up clear ── */
+.rd-buildup { position: relative; z-index: 2; }
+.rd-hero { position: relative; z-index: 1; }
+@media (max-width: 640px) {
+  .rd-eyebrow { display: none; }
+  .rd-chat-panel {
+    left: 10px; right: 10px; width: auto;
+    bottom: 82px;
+    height: min(480px, 68svh);
+    max-height: 68svh;
+    border-radius: 20px;
+  }
+  .rd-chat-messages { padding: 14px; }
+  .rd-buildup-sticky { padding-top: 26px; }
+  .rd-hero { padding-bottom: 34px; }
+}
