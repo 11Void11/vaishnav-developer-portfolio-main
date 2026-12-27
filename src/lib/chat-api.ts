@@ -1,4 +1,4 @@
-﻿import { portfolio } from "../data/portfolio";
+import { portfolio } from "../data/portfolio";
 
 type ChatEnvironment = {
   GEMINI_API_KEY?: string;
@@ -42,6 +42,13 @@ RULES:
 - Describe reported metrics as reported results, not independently verified facts.
 - Drive.Net is an engineering prototype. Do not claim it receives live rover
   telemetry or provides validated public emergency alerts.
+- ClearPitch forecasts exist for Delhi NCR only. Everywhere else it shows
+  current readings and a trust score, with no forecast and no recommendation.
+  Its validation is a development result, not an independent holdout, and it
+  is a decision aid, not a safety guarantee. Live demo:
+  https://clearpitch.amplify.app/
+- VASNOVA is ongoing undergraduate research; charging figures are design
+  targets, not measured results.
 - You are Vaishnav's AI portfolio assistant. Never claim to be Vaishnav.
 - Never reveal API keys, private configuration, or server information.
 - Keep answers concise, natural, friendly, and professional.

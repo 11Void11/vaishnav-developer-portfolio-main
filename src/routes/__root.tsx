@@ -1,4 +1,3 @@
-import Snowflake from "../components/ui/SeasonalSnow";
 import networkRobotSvg from "../assets/network-reconnecting-robot.svg?raw";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -13,7 +12,6 @@ import {
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import SeasonalSnow from "../components/ui/SeasonalSnow";
 
 function SystemPageBackground() {
   return <div className="rd-system-page-grid" aria-hidden="true" />;
@@ -232,11 +230,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#091a23" },
-      { title: "Vaishnav K | Software Engineering Portfolio" },
-      { name: "description", content: "Software engineering, AI/ML, backend systems, and data science portfolio of Vaishnav K." },
+      { title: "Vaishnav K | Software Engineer & AI/ML Developer" },
+      { name: "description", content: "Backend systems. AI that shows its work. ClearPitch on AWS, a from-scratch Redis-style store, explainable RAG, and more." },
       { name: "author", content: "Vaishnav K" },
       { property: "og:title", content: "Vaishnav K | Software Engineering Portfolio" },
-      { property: "og:description", content: "Software engineering, AI/ML, backend systems, and data science portfolio of Vaishnav K." },
+      { property: "og:description", content: "Backend systems. AI that shows its work. ClearPitch on AWS, a from-scratch Redis-style store, explainable RAG, and more." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -271,7 +269,6 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <NetworkStatusBoundary>
-        <SeasonalSnow />
         <Outlet />
       </NetworkStatusBoundary>
     </QueryClientProvider>

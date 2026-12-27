@@ -1,0 +1,532 @@
+{
+  "$comment": "ALL portfolio content lives in this one file. Do not edit components to change content. Easiest path: open /admin on the live site, edit in the form, and publish. Or edit this JSON directly and commit — Cloudflare redeploys automatically. Project images: use a built-in key (clearpitch, redis, industrial, drivenet, microgrid, vasnova, classifier) or paste any image URL.",
+  "about": {
+    "academic": {
+      "cgpa": "9.55",
+      "course": "B.Tech · ECE (Data Science)",
+      "years": "2024–2028"
+    },
+    "heading": "Learn by building. Ship what matters.",
+    "paragraphs": [
+      "I'm a third-year B.Tech student in Electronics and Communication Engineering (Data Science) at SRM Institute of Science and Technology, Ramapuram. CGPA 9.55. I spend most of my time where software meets the physical world: sensors, grids, vehicles, air.",
+      "My rule for projects is simple — if I can't explain where a number came from, I don't ship the number. That's why ClearPitch shows sensor age and distance next to every AQI estimate, why my fault-diagnosis pipeline retrieves its reasoning instead of just outputting a label, and why the honest limitations are written on the project cards below, not buried.",
+      "Under the hood I like the unglamorous parts: hash tables, TTLs, TCP sockets, schema validation, least-privilege IAM, publish gates that refuse bad data. That's the work that decides whether a demo survives contact with reality."
+    ]
+  },
+  "certifications": [
+    {
+      "date": "",
+      "issuer": "NPTEL · IIT Roorkee",
+      "name": "Data Analytics with Python"
+    },
+    {
+      "date": "JUNE 2025",
+      "issuer": "MongoDB",
+      "name": "MongoDB Basics for Students"
+    },
+    {
+      "date": "JULY 2026",
+      "issuer": "MongoDB",
+      "name": "RAG with MongoDB"
+    },
+    {
+      "date": "",
+      "issuer": "Oracle",
+      "name": "Oracle Database for Developers: Foundation"
+    },
+    {
+      "date": "",
+      "issuer": "Google & Apple · Udemy",
+      "name": "Automated Machine Learning for Beginners"
+    }
+  ],
+  "contact": {
+    "body": "An internship, a backend that needs to stop falling over, an ML pipeline that should explain itself — my inbox is open and I reply like a person, not a funnel.",
+    "heading": "Got a system to build?"
+  },
+  "experience": [
+    {
+      "company": "Unified Mentor",
+      "contributions": [
+        "Segmented 2,000 real-estate customers into four buyer personas with K-Means and hierarchical clustering.",
+        "Ran the clustering over $2.5B+ of transaction data and turned the segments into investor-targeting profiles.",
+        "Wrote up what each persona actually buys, so the output is a targeting list, not just a chart."
+      ],
+      "location": "Remote",
+      "project": "Buyer segmentation & investment profiling on real-estate transactions",
+      "role": "Data Science Intern",
+      "status": "ONGOING",
+      "technologies": [
+        "Python",
+        "K-Means",
+        "Hierarchical Clustering",
+        "Data Analytics"
+      ]
+    },
+    {
+      "company": "Beau Roi Technologies",
+      "contributions": [
+        "Built and hardened Node.js REST APIs with MySQL and schema validation across eight endpoints.",
+        "Part of the team that lifted API stability by 25% — fewer bad payloads reaching the database, fewer 500s reaching the client.",
+        "Learned the production habits that don't show up in tutorials: validation at the edge, boring error shapes, logs you can actually read."
+      ],
+      "location": "Remote",
+      "project": "Backend APIs for a European client project ($2M programme)",
+      "role": "Software Developer Intern",
+      "status": "INTERNSHIP",
+      "technologies": [
+        "Node.js",
+        "MySQL",
+        "REST APIs",
+        "Schema Validation"
+      ]
+    }
+  ],
+  "hero": {
+    "eyebrow": "Vaishnav K · B.Tech ECE (Data Science), SRM Ramapuram · Class of 2028",
+    "headlineLines": [
+      "Backend systems.",
+      "AI that shows",
+      "its work."
+    ],
+    "introduction": "I write C++ storage engines, ship AWS backends, and build ML pipelines that tell you how much to trust them. Two internships, seven projects below — and every claim on this page points at something you can open, run, or read.",
+    "stats": [
+      {
+        "label": "CGPA / 10",
+        "value": "9.55"
+      },
+      {
+        "label": "Projects, 2 live",
+        "value": "7"
+      },
+      {
+        "label": "Internships",
+        "value": "2"
+      },
+      {
+        "label": "Air sensors watched hourly",
+        "value": "575"
+      }
+    ]
+  },
+  "navigation": [
+    {
+      "id": "home",
+      "label": "Home"
+    },
+    {
+      "id": "projects",
+      "label": "Projects"
+    },
+    {
+      "id": "about",
+      "label": "About"
+    },
+    {
+      "id": "experience",
+      "label": "Experience"
+    },
+    {
+      "id": "skills",
+      "label": "Skills"
+    },
+    {
+      "id": "certifications",
+      "label": "Certifications"
+    },
+    {
+      "id": "contact",
+      "label": "Contact"
+    }
+  ],
+  "personal": {
+    "availability": "Open to software engineering and AI/ML internships and roles.",
+    "email": "vaishnav.ack@gmail.com",
+    "github": "https://github.com/11Void11",
+    "linkedin": "https://www.linkedin.com/in/vaishnav-ack",
+    "name": "Vaishnav K",
+    "phone": "8891195880",
+    "resumeFilename": "Vaishnav_K_Resume.pdf",
+    "resumePath": "/assets/resume/Vaishnav_K_Resume.pdf",
+    "role": "Software Engineer & AI/ML Developer"
+  },
+  "projects": [
+    {
+      "architecture": "EventBridge triggers a fetch Lambda every hour; it pulls the India-wide OpenAQ PM2.5 snapshot and publishes to DynamoDB only if the match-rate gate passes (a recent run: 575 of 578 expected sensors, 0.995). An API Lambda serves health / stations / assess / compare behind a Function URL, with a least-privilege role that can only read. Estimates weight nearby sensors by distance and freshness. Delhi NCR gets a validated forecast and a best 2-hour practice window; everywhere else gets current readings and a trust score — no borrowed patterns, no invented forecasts.",
+      "badge": "Live on AWS",
+      "category": "Cloud · AWS Hackathon",
+      "description": "Every AQI app shows a number. ClearPitch shows the number, how old and how far away its evidence is, and whether a forecast has earned the right to exist for that ground. Built for the AWS hackathon problem statement “Clear Air Window”.",
+      "headline": "Should we practise today — and can you trust the answer?",
+      "highlights": [
+        "Trust-weighted estimate: distance + reading age, shown per station (Live / Delayed / Stale)",
+        "Go / Caution / Avoid verdict with an uncertainty range, not a fake-precise number",
+        "Delhi forecast validated by rolling-origin backtests with bootstrap confidence intervals",
+        "575 sensors published hourly behind a match-rate gate; unvalidated cities are never recommended"
+      ],
+      "id": "clearpitch",
+      "image": "clearpitch",
+      "imageAlt": "ClearPitch ground assessment: sensor freshness, trust score and best practice window",
+      "links": {
+        "live": "https://clearpitch.amplify.app/",
+        "repo": "https://github.com/11Void11/clearpitch-air-inspector",
+        "video": "https://youtu.be/RExsBa6fbak"
+      },
+      "problem": "A cricket captain on a winter morning asks one question: is the air safe to train in, and is there a better window later? The closest sensor may be kilometres away or silent for hours — a single AQI number hides all of that.",
+      "status": "Live demo. Forecasts exist for Delhi NCR only — that's deliberate. Validation is a development result from two folds, not an independent holdout, and the README says so.",
+      "tab": "Smoggy practice mornings",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "AWS Lambda",
+        "DynamoDB",
+        "EventBridge",
+        "Amplify",
+        "Python",
+        "Leaflet",
+        "OpenAQ"
+      ],
+      "title": "ClearPitch — Smog-Aware Cricket Practice Planner"
+    },
+    {
+      "architecture": "Custom hash table for storage, per-key TTL with lazy + active expiry, append-style disk persistence for recovery, and a single-threaded TCP event loop built on select() so many clients share one process without threads fighting over the table.",
+      "badge": "Built from scratch",
+      "category": "Systems Programming",
+      "description": "A Redis-inspired key-value store written from scratch: my own hash table, TTL expiration, disk persistence, and a TCP server multiplexing clients with select(). No libraries doing the interesting parts for me.",
+      "headline": "Keep hot data in memory, right where it's needed.",
+      "highlights": [
+        "Hand-rolled hash table with resizing",
+        "TTL-based key expiration",
+        "Disk persistence and restart recovery",
+        "TCP networking with select() — one process, many clients"
+      ],
+      "id": "redis-kv",
+      "image": "redis",
+      "imageAlt": "In-memory key-value store architecture: hash table, TTL, persistence, TCP",
+      "links": {
+        "live": "",
+        "repo": "",
+        "video": ""
+      },
+      "problem": "Databases are easy to use and hard to understand. I wanted to know exactly what happens between a SET command arriving on a socket and the value surviving a restart.",
+      "status": "",
+      "tab": "Slow data access",
+      "technologies": [
+        "C",
+        "C++",
+        "Hash Tables",
+        "TTL",
+        "TCP Networking",
+        "Systems Programming"
+      ],
+      "title": "Redis-Style In-Memory Key-Value Store"
+    },
+    {
+      "architecture": "Autoencoder–LSTM anomaly detection over the sensor stream, then retrieval-augmented generation over maintenance documentation to produce a grounded, cited diagnosis. Detection finds the signal; retrieval supplies the reasoning.",
+      "badge": "Explainable AI pipeline",
+      "category": "AI & Machine Learning",
+      "description": "An Autoencoder–LSTM watches 10,000+ industrial sensor records for anomalies; when it flags one, a RAG layer retrieves the relevant maintenance context and explains the likely fault instead of just raising an alarm nobody can act on.",
+      "headline": "Turn sensor noise into a diagnosis you can trust.",
+      "highlights": [
+        "10,000+ sensor records through the pipeline",
+        "Autoencoder–LSTM anomaly detection",
+        "RAG diagnosis with retrieved context, not a bare label",
+        "Reported results: 35% less false-anomaly impact, 40% faster diagnosis"
+      ],
+      "id": "industrial-rag",
+      "image": "industrial",
+      "imageAlt": "Industrial fault diagnosis pipeline: sensors, anomaly model, retrieval, diagnosis",
+      "links": {
+        "live": "",
+        "repo": "",
+        "video": ""
+      },
+      "problem": "An anomaly score tells an engineer something is wrong. It doesn't tell them what, why, or what to do next — so alerts get ignored.",
+      "status": "Metrics are the project's reported results on its evaluation data.",
+      "tab": "Silent machine faults",
+      "technologies": [
+        "Python",
+        "TensorFlow",
+        "Autoencoder–LSTM",
+        "RAG",
+        "NLP"
+      ],
+      "title": "Industrial Fault Diagnosis via Explainable RAG"
+    },
+    {
+      "architecture": "An n8n event pipeline validates and normalises incoming events, routes V2I hazards and V2V incidents through separate branches with conditional logic, and delivers formatted Telegram notifications. ESP-NOW and local Wi-Fi are the explored vehicle-side links; a rover platform carries the hardware side.",
+      "badge": "Safety prototype",
+      "category": "Event-Driven Systems",
+      "description": "A vehicle-safety proof of concept: road-hazard (V2I) and vehicle-incident (V2V) events are validated, normalised, routed through separate branches, and delivered as human-readable Telegram alerts.",
+      "headline": "Warn drivers before the fog does.",
+      "highlights": [
+        "Separate V2I and V2V event branches with conditional routing",
+        "Validation and normalisation before anything alerts",
+        "Two sample Telegram notifications delivered end-to-end",
+        "Rover platform for the hardware side of the loop"
+      ],
+      "id": "drivenet",
+      "image": "drivenet",
+      "imageAlt": "Drive.Net rover platform with V2V/V2I safety workflow",
+      "links": {
+        "live": "",
+        "repo": "",
+        "video": ""
+      },
+      "problem": "On foggy hill roads, the car ahead knows about the hazard seconds before you do. That warning needs a path from sensor to driver that is fast and doesn't cry wolf.",
+      "status": "Honest status: engineering prototype. The workflow currently starts from demonstration data, not live rover telemetry, and public emergency alerting is not validated.",
+      "tab": "Blind mountain roads",
+      "technologies": [
+        "C/C++",
+        "n8n",
+        "Telegram Bot API",
+        "ESP-NOW",
+        "Wi-Fi",
+        "Event-Driven Design"
+      ],
+      "title": "Drive.Net — Intelligent V2V/V2I Safety Network"
+    },
+    {
+      "architecture": "Connected energy monitoring over Wi-Fi/Bluetooth with Blynk Cloud dashboards, n8n automation for alerts, and predictive fault-detection work in progress. The public site presents the system: solar integration, smart storage, fast charging targets, AI optimisation, safety and remote monitoring.",
+      "badge": "Ongoing research · live site",
+      "category": "Undergraduate Research",
+      "description": "Ongoing undergraduate research on solar-powered EV charging: panel, battery and DC module feeding a charging output, with monitoring and control logic deciding where each watt goes. The project site is live — go scroll it.",
+      "headline": "Charge smarter with the sun you already have.",
+      "highlights": [
+        "Live project site with the full system story",
+        "Solar → LiFePO4 storage → EV charging output chain",
+        "Remote monitoring and automated alert workflows",
+        "Predictive fault detection under active development"
+      ],
+      "id": "vasnova",
+      "image": "vasnova",
+      "imageAlt": "VASNOVA solar-powered EV charging concept",
+      "links": {
+        "live": "https://vasnova-delta.vercel.app/",
+        "repo": "",
+        "video": ""
+      },
+      "problem": "Solar generation and EV charging demand rarely peak at the same time. Without monitoring and smart routing, the panel's best hours are wasted and the grid fills the gap at peak prices.",
+      "status": "Ongoing undergraduate research. Charging figures on the site are design targets, not measured results yet.",
+      "tab": "Wasted solar energy",
+      "technologies": [
+        "Python",
+        "Wi-Fi",
+        "Bluetooth",
+        "Blynk Cloud",
+        "n8n",
+        "AI / ML"
+      ],
+      "title": "VASNOVA — Smart EV Solar Charging & Energy Monitoring"
+    },
+    {
+      "architecture": "ESP32 sensing into Blynk Cloud, n8n workflows for routing and escalation, SOP retrieval with RAG analysis for the response, and Twilio alerts to the people who can act. Built as a group project; my focus was the monitoring and automation chain.",
+      "badge": "Group project",
+      "category": "Intelligent Automation",
+      "description": "Monitoring and fault response for rural microgrids: sensor webhooks feed power calculations and temperature routing, a RAG layer pulls the right standard operating procedure, and alerts go out before a small fault becomes an outage.",
+      "headline": "Spot faults early. Respond automatically.",
+      "highlights": [
+        "Real-time monitoring architecture, sensor to dashboard",
+        "SOP retrieval so the alert carries its own instructions",
+        "Automated escalation via Twilio",
+        "Remote response instead of waiting for a site visit"
+      ],
+      "id": "smart-grid",
+      "image": "microgrid",
+      "imageAlt": "Microgrid monitoring workflow: webhook, routing, SOP retrieval, alerts",
+      "links": {
+        "live": "",
+        "repo": "",
+        "video": ""
+      },
+      "problem": "Rural microgrids fail quietly. By the time someone notices, a tripped feeder has been down for hours and nobody knows which procedure applies.",
+      "status": "Group project prototype.",
+      "tab": "Unstable rural grids",
+      "technologies": [
+        "Python",
+        "Machine Learning",
+        "ESP32",
+        "Blynk Cloud",
+        "n8n",
+        "Twilio"
+      ],
+      "title": "AI-Powered Smart Grid Monitoring & Self-Healing System"
+    },
+    {
+      "architecture": "Automated LTspice simulation generates I–V curves at scale, a processing pipeline cleans and featurises them, and a TensorFlow model learns the boundary between BJT and FET behaviour.",
+      "badge": "Group project",
+      "category": "Deep Learning",
+      "description": "A TensorFlow classifier that reads a device's I–V characteristics and says BJT or FET. The dataset didn't exist, so we manufactured it: 5,000+ simulated LTspice models through an automated processing pipeline.",
+      "headline": "Tell a BJT from a FET in one look.",
+      "highlights": [
+        "5,000+ simulated LTspice device models",
+        "Fully automated data generation and processing",
+        "TensorFlow classification pipeline",
+        "100% accuracy on the reported validation set"
+      ],
+      "id": "device-classifier",
+      "image": "classifier",
+      "imageAlt": "BJT vs FET I–V curve classification",
+      "links": {
+        "live": "",
+        "repo": "",
+        "video": ""
+      },
+      "problem": "Sorting semiconductor devices by their curves is slow, manual, and exactly the kind of pattern a neural network should eat for breakfast — if you can feed it labelled data.",
+      "status": "Group project. Validation was on simulated data — real bench measurements are the obvious next step.",
+      "tab": "Manual device sorting",
+      "technologies": [
+        "Python",
+        "TensorFlow",
+        "Deep Learning",
+        "LTspice",
+        "Data Processing"
+      ],
+      "title": "AI-Based Electronic Device Classifier"
+    }
+  ],
+  "skills": [
+    {
+      "items": [
+        "C",
+        "C++",
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "SQL"
+      ],
+      "proof": "C/C++ in the key-value store, Python across every ML pipeline, TypeScript on this site and ClearPitch.",
+      "title": "Languages"
+    },
+    {
+      "items": [
+        "Node.js",
+        "REST APIs",
+        "TCP Networking",
+        "Data Structures",
+        "Algorithms",
+        "Schema Validation",
+        "MySQL",
+        "MongoDB"
+      ],
+      "proof": "Eight production REST APIs at Beau Roi; TCP + select() and hand-rolled hash tables in the store.",
+      "title": "Backend & systems"
+    },
+    {
+      "items": [
+        "TensorFlow",
+        "Scikit-learn",
+        "Deep Learning",
+        "RAG",
+        "Clustering",
+        "Model Validation",
+        "Data Pipelines"
+      ],
+      "proof": "Autoencoder–LSTM + RAG for fault diagnosis; clustering over $2.5B+ of transactions; bootstrap-validated forecasts in ClearPitch.",
+      "title": "AI / ML & data"
+    },
+    {
+      "items": [
+        "AWS Lambda",
+        "DynamoDB",
+        "EventBridge",
+        "Amplify",
+        "Cloudflare Workers",
+        "IAM",
+        "Git",
+        "GitHub",
+        "Vite"
+      ],
+      "proof": "ClearPitch runs on Lambda + DynamoDB + EventBridge + Amplify with least-privilege IAM; this portfolio deploys to Cloudflare from GitHub.",
+      "title": "Cloud & DevOps"
+    },
+    {
+      "items": [
+        "React",
+        "TanStack Start",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Leaflet"
+      ],
+      "proof": "ClearPitch's map and trust UI; this site's scroll-driven project fly-through.",
+      "title": "Frontend & product"
+    },
+    {
+      "items": [
+        "n8n",
+        "ESP32",
+        "ESP-NOW",
+        "Blynk",
+        "Twilio",
+        "Telegram Bot API"
+      ],
+      "proof": "Drive.Net and the smart-grid system route real events through n8n to Telegram and Twilio.",
+      "title": "Automation & IoT"
+    }
+  ],
+  "technologies": [
+    {
+      "name": "Python",
+      "simpleIcon": "siPython"
+    },
+    {
+      "name": "TypeScript",
+      "simpleIcon": "siTypescript"
+    },
+    {
+      "name": "React",
+      "simpleIcon": "siReact"
+    },
+    {
+      "name": "Node.js",
+      "simpleIcon": "siNodedotjs"
+    },
+    {
+      "name": "C++",
+      "simpleIcon": "siCplusplus"
+    },
+    {
+      "name": "TensorFlow",
+      "simpleIcon": "siTensorflow"
+    },
+    {
+      "name": "Scikit-learn",
+      "simpleIcon": "siScikitlearn"
+    },
+    {
+      "name": "MongoDB",
+      "simpleIcon": "siMongodb"
+    },
+    {
+      "name": "MySQL",
+      "simpleIcon": "siMysql"
+    },
+    {
+      "name": "Cloudflare",
+      "simpleIcon": "siCloudflare"
+    },
+    {
+      "name": "Vite",
+      "simpleIcon": "siVite"
+    },
+    {
+      "name": "Leaflet",
+      "simpleIcon": "siLeaflet"
+    },
+    {
+      "name": "TanStack",
+      "simpleIcon": "siTanstack"
+    },
+    {
+      "name": "n8n",
+      "simpleIcon": "siN8n"
+    },
+    {
+      "name": "Git",
+      "simpleIcon": "siGit"
+    },
+    {
+      "name": "GitHub",
+      "simpleIcon": "siGithub"
+    }
+  ]
+}
