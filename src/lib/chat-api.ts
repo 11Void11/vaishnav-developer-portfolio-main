@@ -163,8 +163,40 @@ export async function handleChatRequest(
 
   const apiKey = (env as ChatEnvironment | undefined)?.GEMINI_API_KEY;
 
+  /* Free AI fallback (Pollinations, no API key needed) so the chatbot
+     answers properly even before a GEMINI_API_KEY secret is added.
+     Gemini takes over automatically once the key exists. */
   if (!apiKey) {
-    console.error("GEMINI_API_KEY is missing from the Worker environment.");
+    try {
+      const freeResponse = await fetch("https://text.pollinations.ai/openai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "openai-fast",
+          messages: [
+            { role: "system", content: SYSTEM_INSTRUCTION },
+            ...messages.map((message) => ({
+              role: message.role,
+              content: message.content.trim(),
+            })),
+          ],
+        }),
+        signal: AbortSignal.timeout(25000),
+      });
+      if (freeResponse.ok) {
+        const freeResult = (await freeResponse.json()) as {
+          choices?: Array<{ message?: { content?: string } }>;
+        };
+        const freeAnswer = freeResult.choices?.[0]?.message?.content?.trim();
+        if (freeAnswer) return jsonResponse({ reply: freeAnswer });
+      }
+      console.error("Free chat API returned HTTP status:", freeResponse.status);
+    } catch (error) {
+      console.error(
+        "Free chat request failed:",
+        error instanceof Error ? error.message : "Unknown error",
+      );
+    }
     return jsonResponse({ error: "Chat is temporarily unavailable." }, 503);
   }
 

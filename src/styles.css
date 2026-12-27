@@ -3227,3 +3227,47 @@ body, .rd-admin, .rd-chat-panel, .rd-chat-greeting, .rd-resume, .rd-case {
   .rd-hero .rd-headline { font-size: clamp(23px, 7.15cqi, 62px); }
   .rd-deck-visual { height: 158px; }
 }
+
+/* ── v3.6: mobile spacing, badge clear, red radiant hero ── */
+/* Hero photo: red radiant glow behind frame, same size/placement */
+.rd-hero-photo { position: relative; }
+.rd-hero-photo::before {
+  content: ""; position: absolute; inset: -12% -10%;
+  background:
+    radial-gradient(closest-side at 68% 30%, rgba(255, 68, 56, 0.42), transparent 72%),
+    radial-gradient(closest-side at 25% 85%, rgba(220, 255, 30, 0.16), transparent 70%);
+  filter: blur(6px); pointer-events: none; z-index: 0;
+}
+.rd-hero-photo-frame { position: relative; z-index: 1; }
+
+/* Project index badge sits clear below the visual, never over it */
+.rd-deck-index { margin-top: 18px; position: relative; z-index: 2; }
+
+/* Build-up on phones: compact so layer 01 fully displays */
+@media (max-width: 900px) {
+  .rd-buildup-track { height: 430svh; }
+  .rd-buildup-sticky { top: 64px; padding: 18px 0 26px; }
+  .rd-buildup-grid { gap: 14px; }
+  .rd-buildup-detail { padding: 14px 16px; margin-top: 12px; }
+  .rd-buildup-detail p {
+    font-size: 13.5px; line-height: 1.5;
+    display: -webkit-box; -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .rd-buildup-detail-title { font-size: 20px; }
+  .rd-buildup-rail { margin-top: 12px; }
+  .rd-buildup-stack { gap: 8px; }
+  .rd-buildup-slab { padding: 13px 18px; border-radius: 16px; }
+  .rd-buildup-slab-title { font-size: 18px; }
+  .rd-buildup-base { padding: 10px 18px; }
+}
+/* Deck on phones: cards never run under the next section */
+@media (max-width: 640px) {
+  .rd-deck { padding-bottom: 30px; }
+  .rd-deck-card { margin-bottom: 22px; }
+  section { scroll-margin-top: 76px; }
+}
+@media (max-width: 900px) {
+  .rd-deck-copy { margin-top: 20px; }
+  .rd-deck-visual { margin-bottom: 0; }
+}
