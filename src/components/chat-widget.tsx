@@ -28,7 +28,16 @@ const BLOCKED =
   /\b(fuck|shit|bitch|asshole|bastard|porn|sex|nude|kill|suicide|bomb|hack into|password|api key|home address|aadhaar|passport)\b/i;
 
 function localAnswer(question: string): string {
-  const q = question.toLowerCase();
+  const q = question.toLowerCase().trim();
+  if (/^(hi|hello|hey|hola|namaste|yo)\b/.test(q)) {
+    return "Hi! I'm Ask Vaishnav. Ask me what he's built, his skills, internships, or how to hire him — or tap a suggestion below.";
+  }
+  if (/who (is|are)|about (him|vaishnav)|introduce/.test(q)) {
+    return "Vaishnav K is a third-year B.Tech ECE (Data Science) student at SRM Ramapuram (CGPA 9.55) who builds across web, AI, backend, and cloud. Two internships, seven projects, two live: ClearPitch and VASNOVA.";
+  }
+  if (/thank|thanks|great|nice|cool|awesome/.test(q)) {
+    return "Anytime. If you want the full picture, tap “View résumé” in the hero — or ask me about ClearPitch, his internships, or his stack.";
+  }
   const { personal, projects, skills, experience, about } = portfolio;
   const project = projects.find(
     (item) =>

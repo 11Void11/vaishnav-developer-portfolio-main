@@ -3271,3 +3271,16 @@ body, .rd-admin, .rd-chat-panel, .rd-chat-greeting, .rd-resume, .rd-case {
   .rd-deck-copy { margin-top: 20px; }
   .rd-deck-visual { margin-bottom: 0; }
 }
+
+/* Stronger red radiant behind hero photo (visible, like before) */
+.rd-hero-photo::before {
+  inset: -16% -14%;
+  background:
+    radial-gradient(closest-side at 70% 28%, rgba(255, 68, 56, 0.55), rgba(255, 68, 56, 0.18) 55%, transparent 75%),
+    radial-gradient(closest-side at 22% 88%, rgba(220, 255, 30, 0.22), transparent 72%);
+  filter: blur(10px);
+}
+.rd-hero-photo-frame {
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55), 0 0 0 8px rgba(13, 33, 44, 0.6),
+    0 24px 90px rgba(255, 68, 56, 0.38);
+}
