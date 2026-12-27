@@ -3340,3 +3340,37 @@ body, .rd-admin, .rd-chat-panel, .rd-chat-greeting, .rd-resume, .rd-case {
   .rd-deck-meta .rd-label { white-space: normal; }
   .rd-deck-copy { margin-top: 18px; }
 }
+
+/* ── v4.0: true responsive — no overflow, phone layout ── */
+html, body { overflow-x: clip; max-width: 100%; }
+.rd-hero, .rd-buildup, .rd-deck { overflow-x: clip; }
+.rd-about-photo { display: none; }
+.rd-chat-panel { width: min(400px, calc(100vw - 24px)); }
+@media (max-width: 1023px) {
+  .rd-hero-photo { display: none; }
+  .rd-about-photo {
+    display: block; width: min(320px, 82vw); height: auto;
+    margin: 26px auto 4px;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 18%, #000 96%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 10%, #000 82%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 18%, #000 96%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 10%, #000 82%, transparent 100%);
+    mask-composite: intersect;
+    filter: drop-shadow(0 18px 44px rgba(255, 68, 56, 0.28));
+  }
+  .rd-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .rd-hero-copy { text-align: left; }
+}
+@media (max-width: 640px) {
+  .rd-chat-panel {
+    left: 12px; right: 12px; width: auto; max-width: none;
+    bottom: 86px; max-height: calc(100svh - 120px);
+  }
+  .rd-chat-suggestions { overflow-x: auto; scrollbar-width: none; }
+  .rd-chat-suggestions::-webkit-scrollbar { display: none; }
+  .rd-hero .rd-headline { font-size: clamp(24px, 8.2vw, 40px); }
+  .rd-banner { font-size: 13px; padding-inline: 14px; text-align: center; }
+}

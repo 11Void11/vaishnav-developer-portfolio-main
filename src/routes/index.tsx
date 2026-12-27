@@ -209,6 +209,9 @@ function PortfolioPage() {
               <h2 className="mt-4 text-4xl md:text-[48px] md:leading-[1.1]">
                 Learn by building. <span className="text-rd-red">Ship what matters.</span>
               </h2>
+              <img src={heroPhoto} alt={portfolio.personal.name}
+                className="rd-about-photo" loading="lazy" decoding="async"
+                width={860} height={847} />
             </Reveal>
           </div>
           <div className="lg:col-span-7">

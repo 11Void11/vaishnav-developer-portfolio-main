@@ -154,7 +154,7 @@
   "projects": [
     {
       "architecture": "EventBridge triggers a fetch Lambda every hour; it pulls the India-wide OpenAQ PM2.5 snapshot and publishes to DynamoDB only if the match-rate gate passes (a recent run: 575 of 578 expected sensors, 0.995). An API Lambda serves health / stations / assess / compare behind a Function URL, with a least-privilege role that can only read. Estimates weight nearby sensors by distance and freshness. Delhi NCR gets a validated forecast and a best 2-hour practice window; everywhere else gets current readings and a trust score — no borrowed patterns, no invented forecasts.",
-      "badge": "Live on AWS",
+      "badge": "AWS hackathon",
       "category": "Cloud · AWS Hackathon",
       "description": "Every AQI app shows a number. ClearPitch shows the number, how old and how far away its evidence is, and whether a forecast has earned the right to exist for that ground. Built for the AWS hackathon problem statement “Clear Air Window”.",
       "headline": "Should we practise today — and can you trust the answer?",
@@ -288,7 +288,7 @@
     },
     {
       "architecture": "Connected energy monitoring over Wi-Fi/Bluetooth with Blynk Cloud dashboards, n8n automation for alerts, and predictive fault-detection work in progress. The public site presents the system: solar integration, smart storage, fast charging targets, AI optimisation, safety and remote monitoring.",
-      "badge": "Ongoing research · live site",
+      "badge": "Ongoing research",
       "category": "Undergraduate Research",
       "description": "Ongoing undergraduate research on solar-powered EV charging: panel, battery and DC module feeding a charging output, with monitoring and control logic deciding where each watt goes. The project site is live — go scroll it.",
       "headline": "Charge smarter with the sun you already have.",
