@@ -3098,3 +3098,45 @@ p, li { line-height: 1.65; }
 }
 .rd-chat-fab-shrunk { padding: 9px; }
 .rd-chat-fab-shrunk .rd-chat-fab-label { max-width: 0; opacity: 0; }
+
+/* ── v3.3: hero like before, Space Grotesk, perfect-circle chat ── */
+:root { --font-sans: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif; }
+body, .rd-admin, .rd-chat-panel, .rd-chat-greeting, .rd-resume, .rd-case {
+  font-family: var(--font-sans);
+}
+.rd-hero-grid > * { min-width: 0; }
+.rd-hero-copy { min-width: 0; }
+.rd-hero .rd-headline { font-size: clamp(26px, 8.55cqi, 68px); }
+
+/* Hero photo: original framed photo, effect on hover only */
+.rd-hero-photo { width: min(430px, 100%); }
+.rd-hero-photo-frame {
+  border-radius: 28px; background: #f4f4f2; transform: rotate(1.6deg);
+  border: 1px solid rgba(220, 255, 30, 0.35);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+}
+.rd-hero-photo-frame::before { content: none; }
+.rd-hero-photo-frame img {
+  aspect-ratio: 1000 / 860; object-fit: cover; object-position: center 22%;
+  filter: none; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rd-hero-photo:hover .rd-hero-photo-frame { transform: rotate(0deg) translateY(-6px); }
+.rd-hero-photo:hover .rd-hero-photo-frame img { transform: scale(1.03); }
+.rd-hero-photo-shine { animation: none; background-position: 120% 0; transition: background-position 0.9s ease; }
+.rd-hero-photo:hover .rd-hero-photo-shine { background-position: -120% 0; }
+
+/* No glancing/shine effects anywhere else */
+.rd-anim-img { animation: none; }
+
+/* Chat fab: perfect circle when shrunk, like before */
+.rd-chat-fab { height: 58px; }
+.rd-chat-fab-avatar { width: 40px; height: 40px; flex: none; }
+.rd-chat-fab-shrunk {
+  width: 58px; height: 58px; padding: 0; border-radius: 999px;
+  justify-content: center; gap: 0;
+  background: var(--color-rd-red); color: #fff;
+}
+.rd-chat-fab-shrunk .rd-chat-fab-avatar {
+  width: 58px; height: 58px; background: transparent; font-size: 26px;
+}
+.rd-chat-fab-shrunk .rd-chat-fab-label { display: none; }

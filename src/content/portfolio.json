@@ -148,7 +148,8 @@
     "phone": "8891195880",
     "resumeFilename": "Vaishnav_K_Resume.pdf",
     "resumePath": "/assets/resume/Vaishnav_K_Resume.pdf",
-    "role": "Software Engineer — Web, AI & Systems"
+    "role": "Software Engineer — Web, AI & Systems",
+    "intro": "I'm a third-year B.Tech ECE (Data Science) student at SRM Ramapuram. I build web apps, AI tools, backends, data pipelines, and cloud systems — whatever the problem needs. Two internships, seven projects, two of them live right now."
   },
   "projects": [
     {

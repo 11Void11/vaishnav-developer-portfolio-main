@@ -17,7 +17,7 @@ import {
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { portfolio, type Project } from "@/data/portfolio";
-import heroPhoto from "@/assets/optimized/portrait-cutout.svg";
+import heroPhoto from "@/assets/optimized/portrait.svg";
 import { BuildUpSection } from "@/components/build-up";
 import { PageLoader } from "@/components/ui/PageLoader";
 import { ChatWidget } from "@/components/chat-widget";
@@ -478,7 +478,7 @@ function Hero({ reduceMotion, onOpenResume }: { reduceMotion: boolean; onOpenRes
           transition={{ duration: 1, delay: 0.25, ease: EASE }}>
           <div className="rd-hero-photo-frame">
             <img src={heroPhoto} alt={portfolio.personal.name}
-              fetchPriority="high" decoding="async" width={690} height={675} />
+              fetchPriority="high" decoding="async" width={1000} height={750} />
             <span className="rd-hero-photo-shine" aria-hidden="true" />
           </div>
         </motion.figure>
