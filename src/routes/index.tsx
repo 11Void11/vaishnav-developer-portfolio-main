@@ -236,18 +236,15 @@ function PortfolioPage() {
           <div className="grid gap-6 lg:grid-cols-2">
             {portfolio.experience.map((item, index) => (
               <Reveal key={item.company} delay={index * 0.1} className="h-full">
-                <article className={`rd-card rd-experience-card flex h-full flex-col p-8 md:p-10 ${item.company.toLowerCase().includes("beau roi") ? "rd-experience-card-beau-roi" : "rd-experience-card-unified"}`}>
-                  <span className="rd-exp-mark" aria-hidden="true">
-                    {item.company.split(" ").map((word) => word[0]).join("").slice(0, 2)}
-                  </span>
+                <article className={`rd-card rd-experience-card flex h-full flex-col p-6 md:p-8 ${item.company.toLowerCase().includes("beau roi") ? "rd-experience-card-beau-roi" : "rd-experience-card-unified"}`}>
                   <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
                     <span className="rd-label text-rd-red">{item.company}</span>
                     <span className="font-mono text-xs tracking-wider text-rd-lime">{item.status}</span>
                   </div>
                   <h3 className="text-2xl leading-tight">{item.role}</h3>
-                  <p className="mb-5 mt-2 text-[16px] text-rd-mute">{item.location}</p>
+                  <p className="mb-3 mt-1 text-[15px] text-rd-mute">{item.location}</p>
                   <p className="mb-4 text-[16px] text-white">{item.project}</p>
-                  <ul className="rd-points mb-8 text-rd-sub">
+                  <ul className="rd-points mb-5 text-rd-sub">
                     {item.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
                   </ul>
                   <p className="rd-stack mt-auto border-t border-rd-line pt-6">{item.technologies.join(" · ")}</p>
@@ -458,17 +455,6 @@ function Hero({ reduceMotion, onOpenResume }: { reduceMotion: boolean; onOpenRes
             </motion.button>
           </motion.div>
 
-          <motion.dl className="rd-hero-stats"
-            initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.78, ease: EASE }}>
-            {portfolio.hero.stats.map((stat) => (
-              <div key={stat.label}>
-                <dd><CountUp value={stat.value} reduceMotion={reduceMotion} /></dd>
-                <dt>{stat.label}</dt>
-              </div>
-            ))}
-          </motion.dl>
         </motion.div>
 
         <motion.figure className="rd-hero-photo"
@@ -486,26 +472,6 @@ function Hero({ reduceMotion, onOpenResume }: { reduceMotion: boolean; onOpenRes
   );
 }
 
-function CountUp({ value, reduceMotion }: { value: string; reduceMotion: boolean }) {
-  const [display, setDisplay] = useState(reduceMotion ? value : "0");
-  useEffect(() => {
-    if (reduceMotion) return;
-    const numeric = Number.parseFloat(value);
-    if (Number.isNaN(numeric)) { setDisplay(value); return; }
-    const decimals = value.includes(".") ? value.split(".")[1]!.length : 0;
-    let frame = 0;
-    const start = performance.now() + 800;
-    const tick = (now: number) => {
-      const t = Math.min(1, Math.max(0, (now - start) / 1300));
-      const eased = 1 - Math.pow(1 - t, 4);
-      setDisplay((numeric * eased).toFixed(decimals));
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [value, reduceMotion]);
-  return <span>{display}</span>;
-}
 
 /* ───────────────────────── Shared bits ───────────────────────── */
 

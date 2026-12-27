@@ -3184,3 +3184,46 @@ body, .rd-admin, .rd-chat-panel, .rd-chat-greeting, .rd-resume, .rd-case {
   .rd-hero-stats > div:nth-child(3) { border-left: 0; padding-left: 0; }
   .rd-hero-stats > div:nth-child(n+3) { border-top: 1px solid rgba(29, 58, 73, 0.65); }
 }
+
+/* ── v3.5: cinematic sections, compact experience, mobile audit ── */
+.rd-section-title {
+  font-size: clamp(34px, 5.2vw, 64px);
+  letter-spacing: -0.03em; line-height: 1.04;
+}
+.rd-exp-mark { display: none !important; }
+.rd-experience-card { min-height: 0; }
+.rd-experience-card-beau-roi::before {
+  inset: 10% 16%; background-position: center; opacity: 0.16;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: contain; mask-size: contain;
+}
+.rd-points li { margin-bottom: 10px; line-height: 1.6; }
+
+/* Phone audit: nothing overlaps, nothing cuts */
+@media (max-width: 640px) {
+  .rd-container { padding-inline: 18px; }
+  .rd-section-title { font-size: clamp(30px, 9vw, 40px); }
+  .rd-hero { padding-top: 34px; }
+  .rd-hero-sub { font-size: 16.5px; }
+  .rd-hero-ctas { flex-direction: column; align-items: stretch; }
+  .rd-hero-ctas .rd-btn { justify-content: center; width: 100%; }
+  .rd-deck-card { padding: 20px; border-radius: 22px; }
+  .rd-deck-title { font-size: 25px; }
+  .rd-deck-visual { height: 180px; }
+  .rd-experience-card { padding: 22px !important; }
+  .rd-chat-panel {
+    right: 12px; left: 12px; width: auto;
+    bottom: 84px; max-height: calc(100svh - 110px);
+  }
+  .rd-chat-greeting { right: 12px; left: auto; max-width: calc(100vw - 24px); }
+  .rd-chat-fab { right: 16px; bottom: 16px; }
+  .rd-resume-overlay { padding: 10px; }
+  .rd-case { padding: 22px; }
+  .rd-buildup-detail { max-width: 100%; }
+  .rd-marquee-item { padding: 0 22px; font-size: 15px; }
+  footer .rd-container { flex-direction: column; gap: 14px; text-align: center; }
+}
+@media (max-width: 380px) {
+  .rd-hero .rd-headline { font-size: clamp(23px, 7.15cqi, 62px); }
+  .rd-deck-visual { height: 158px; }
+}

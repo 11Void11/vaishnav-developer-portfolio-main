@@ -185,9 +185,6 @@ export function ChatWidget() {
               </span>
               <span className="rd-chat-head-text">
                 <strong>Ask Vaishnav</strong>
-                <span>
-                  <i /> Portfolio assistant · answers from his work
-                </span>
               </span>
               <button
                 type="button"
