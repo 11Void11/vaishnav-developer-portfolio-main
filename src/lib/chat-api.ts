@@ -323,8 +323,15 @@ export async function handleChatRequest(
     }
 
     if (!geminiResponse || !geminiResponse.ok) {
+      const detail = geminiResponse
+        ? (await geminiResponse.text().catch(() => "")).slice(0, 300)
+        : "";
+      console.error("Gemini API failed:", geminiResponse?.status, detail);
       return jsonResponse(
-        { error: "I couldn't generate a reply. Please try again." },
+        {
+          error: "I couldn't generate a reply. Please try again.",
+          detail: `Gemini ${geminiResponse?.status ?? "no response"}: ${detail}`,
+        },
         502,
       );
     }
