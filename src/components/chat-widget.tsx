@@ -76,6 +76,8 @@ export function ChatWidget() {
   ]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [fabHovered, setFabHovered] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -90,6 +92,13 @@ export function ChatWidget() {
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, typing, open]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const ask = async (raw: string) => {
     const question = raw.trim();
@@ -240,7 +249,11 @@ export function ChatWidget() {
 
       <button
         type="button"
-        className="rd-chat-fab"
+        className={`rd-chat-fab${scrolled && !fabHovered && !open ? " rd-chat-fab-shrunk" : ""}`}
+        onPointerEnter={(event) => { if (event.pointerType === "mouse") setFabHovered(true); }}
+        onPointerLeave={() => setFabHovered(false)}
+        onFocus={() => setFabHovered(true)}
+        onBlur={() => setFabHovered(false)}
         aria-label={open ? "Close Ask Vaishnav chat" : "Open Ask Vaishnav chat"}
         aria-expanded={open}
         onClick={() => {

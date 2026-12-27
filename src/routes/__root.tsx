@@ -225,39 +225,6 @@ function NetworkStatusBoundary({ children }: { children: ReactNode }) {
 }
 
 
-/* Branded loading screen: shows briefly while the page settles, never
-   blocks for long (hard cap ~1s), skipped for reduced-motion visitors. */
-function PageLoader() {
-  const [gone, setGone] = useState(false);
-  const [leaving, setLeaving] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setGone(true);
-      return;
-    }
-    const leave = window.setTimeout(() => setLeaving(true), 750);
-    const remove = window.setTimeout(() => setGone(true), 1250);
-    return () => {
-      window.clearTimeout(leave);
-      window.clearTimeout(remove);
-    };
-  }, []);
-
-  if (gone) return null;
-  return (
-    <div className={`rd-loader${leaving ? " rd-loader-leaving" : ""}`} aria-hidden="true">
-      <div className="rd-loader-grid" />
-      <div className="rd-loader-center">
-        <span className="rd-loader-logo">vaishnav</span>
-        <span className="rd-loader-tag">web · ai · systems</span>
-        <span className="rd-loader-bar"><i /></span>
-        <span className="rd-loader-status">building the experience…</span>
-      </div>
-    </div>
-  );
-}
-
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -303,7 +270,6 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <NetworkStatusBoundary>
-        <PageLoader />
         <Outlet />
       </NetworkStatusBoundary>
     </QueryClientProvider>
