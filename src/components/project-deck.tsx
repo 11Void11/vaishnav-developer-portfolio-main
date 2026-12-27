@@ -203,7 +203,6 @@ export function ProjectLinks({
 export function ProjectVisual({ project }: { project: Project }) {
   const images = projectImages(project);
   if (!images.length) return null;
-  const chips = project.technologies.slice(0, 3);
   const visual = (
     <span
       className={`rd-project-visual rd-anim-visual${images.length > 1 ? " rd-project-visual-slideshow" : ""}`}
@@ -218,23 +217,6 @@ export function ProjectVisual({ project }: { project: Project }) {
           loading="lazy"
           decoding="async"
         />
-      ))}
-      <span className="rd-anim-shine" aria-hidden="true" />
-      <span className="rd-anim-bars" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-        <i />
-      </span>
-      {chips.map((chip, chipIndex) => (
-        <span
-          key={chip}
-          className={`rd-anim-chip rd-anim-chip-${chipIndex + 1}`}
-          aria-hidden="true"
-        >
-          {chip}
-        </span>
       ))}
     </span>
   );

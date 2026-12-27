@@ -67,6 +67,9 @@ function AdminPage() {
   const [status, setStatus] = useState("");
   const [publishing, setPublishing] = useState(false);
   const [token, setToken] = useState("");
+  const [unlocked, setUnlocked] = useState(false);
+  const [unlocking, setUnlocking] = useState(false);
+  const [lockError, setLockError] = useState("");
   const [repo, setRepo] = useState("11Void11/vaishnav-developer-portfolio-main");
   const [branch, setBranch] = useState("main");
 
@@ -78,11 +81,53 @@ function AdminPage() {
         setDraftRestored(true);
         setDirty(true);
       }
-      setToken(window.sessionStorage.getItem(TOKEN_KEY) ?? "");
+      const saved = window.sessionStorage.getItem(TOKEN_KEY) ?? "";
+      setToken(saved);
+      if (saved) void verifyToken(saved, true);
     } catch {
-      /* storage unavailable — editor still works */
+      /* storage unavailable — stay locked */
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  /* Owner-only gate: the studio unlocks only when GitHub confirms this
+     token can write to the portfolio repository. Visitors without the
+     owner's token see nothing but this lock screen. */
+  const verifyToken = async (candidate: string, silent = false) => {
+    if (!candidate.trim()) {
+      if (!silent) setLockError("Paste your GitHub fine-grained token to unlock.");
+      return;
+    }
+    setUnlocking(true);
+    setLockError("");
+    try {
+      const response = await fetch(`https://api.github.com/repos/${repo.trim()}`, {
+        headers: {
+          Authorization: `Bearer ${candidate.trim()}`,
+          Accept: "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28",
+        },
+      });
+      if (!response.ok) throw new Error(`GitHub said ${response.status}`);
+      const data = (await response.json()) as { permissions?: { push?: boolean } };
+      if (data.permissions && data.permissions.push === false) {
+        throw new Error("This token cannot write to the repository.");
+      }
+      window.sessionStorage.setItem(TOKEN_KEY, candidate.trim());
+      setToken(candidate.trim());
+      setUnlocked(true);
+    } catch (error) {
+      setUnlocked(false);
+      if (!silent) {
+        setLockError(
+          `Could not unlock (${error instanceof Error ? error.message : "network error"}). ` +
+            "Use a fine-grained token for only this repo with Contents: read & write.",
+        );
+      }
+    } finally {
+      setUnlocking(false);
+    }
+  };
 
   const update = (next: PortfolioContent) => {
     setContent(next);
@@ -195,6 +240,51 @@ function AdminPage() {
     setSelected(0);
     setStatus("Draft discarded. Showing the currently published content.");
   };
+
+  if (!unlocked) {
+    return (
+      <main className="rd-admin rd-admin-locked">
+        <section className="rd-admin-lock">
+          <a href="/" className="rd-logo">vaishnav</a>
+          <span className="rd-admin-lock-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <rect x="4" y="10" width="16" height="10" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+            </svg>
+          </span>
+          <h1>Owner only</h1>
+          <p>
+            This is Vaishnav's private Content Studio. It unlocks only with his
+            GitHub token, verified against the portfolio repository — visitors
+            cannot view or change anything here.
+          </p>
+          <label className="rd-admin-lock-field">
+            <span>GitHub fine-grained token</span>
+            <input
+              type="password"
+              value={token}
+              autoComplete="off"
+              placeholder="github_pat_…"
+              onChange={(event) => setToken(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") void verifyToken(token);
+              }}
+            />
+          </label>
+          {lockError && <p className="rd-admin-lock-error">{lockError}</p>}
+          <button
+            type="button"
+            className="rd-btn rd-btn-red"
+            disabled={unlocking}
+            onClick={() => void verifyToken(token)}
+          >
+            {unlocking ? "Verifying with GitHub…" : "Unlock Content Studio"}
+          </button>
+          <a href="/" className="rd-admin-lock-back">← Back to the portfolio</a>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main className="rd-admin">
@@ -498,7 +588,7 @@ function AdminPage() {
             {publishing ? "Publishing…" : "Publish to GitHub → Cloudflare redeploys"}
           </button>
           <button type="button" className="rd-btn rd-btn-dark"
-            onClick={() => { setToken(""); window.sessionStorage.removeItem(TOKEN_KEY); setStatus("Token cleared from this tab."); }}>
+            onClick={() => { setToken(""); window.sessionStorage.removeItem(TOKEN_KEY); setUnlocked(false); }}>
             Clear token
           </button>
         </div>

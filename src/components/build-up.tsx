@@ -103,21 +103,21 @@ export function BuildUpSection() {
           <div className="rd-container rd-buildup-grid">
             <div className="rd-buildup-copy">
               <BuildUpHeading />
-              <ol className="rd-buildup-list">
+              <div className="rd-buildup-detail" key={LAYERS[active]!.id}
+                style={{ "--accent": LAYERS[active]!.accent } as CSSProperties}>
+                <span className="rd-buildup-item-kicker">{LAYERS[active]!.kicker}</span>
+                <span className="rd-buildup-detail-title">{LAYERS[active]!.title}</span>
+                <p>{LAYERS[active]!.body}</p>
+                <span className="rd-buildup-item-tags">{LAYERS[active]!.tags.join(" · ")}</span>
+              </div>
+              <div className="rd-buildup-rail" aria-hidden="true">
                 {LAYERS.map((layer, index) => (
-                  <li
-                    key={layer.id}
-                    className={active >= index ? "rd-buildup-item rd-buildup-item-on" : "rd-buildup-item"}
-                    style={{ "--accent": layer.accent } as CSSProperties}
-                    aria-current={active === index}
-                  >
-                    <span className="rd-buildup-item-kicker">{layer.kicker}</span>
-                    <span className="rd-buildup-item-title">{layer.title}</span>
-                    <span className="rd-buildup-item-body">{layer.body}</span>
-                    <span className="rd-buildup-item-tags">{layer.tags.join(" · ")}</span>
-                  </li>
+                  <span key={layer.id}
+                    className={index <= active ? "rd-buildup-rail-on" : ""}
+                    style={{ "--accent": layer.accent } as CSSProperties} />
                 ))}
-              </ol>
+                <em>{String(active + 1).padStart(2, "0")} / 04</em>
+              </div>
             </div>
 
             <div className="rd-buildup-stage" aria-hidden="true">
@@ -198,7 +198,6 @@ function LayerSlab({
     >
       <span className="rd-buildup-slab-kicker">{layer.kicker}</span>
       <span className="rd-buildup-slab-title">{layer.title}</span>
-      <span className="rd-buildup-slab-tags">{layer.tags.join(" · ")}</span>
     </motion.div>
   );
 }

@@ -17,7 +17,7 @@ import {
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { portfolio, type Project } from "@/data/portfolio";
-import coatPhoto from "@/assets/optimized/coat.svg";
+import heroPhoto from "@/assets/optimized/portrait.svg";
 import { BuildUpSection } from "@/components/build-up";
 import { ChatWidget } from "@/components/chat-widget";
 import { ProjectLinks, ProjectsSection, ProjectVisual } from "@/components/project-deck";
@@ -345,7 +345,6 @@ function PortfolioPage() {
             <span>React + TanStack on Cloudflare. Content lives in one JSON file.</span>
           </div>
           <div className="flex items-center gap-6">
-            <a href="/admin" className="transition-colors hover:text-white">Edit content</a>
             <a href="#home" className="transition-colors hover:text-white">Back to top ↑</a>
             <span>© {new Date().getFullYear()} {portfolio.personal.name}</span>
           </div>
@@ -476,15 +475,10 @@ function Hero({ reduceMotion, onOpenResume }: { reduceMotion: boolean; onOpenRes
           animate={{ opacity: 1, y: 0, rotate: 0 }}
           transition={{ duration: 1, delay: 0.25, ease: EASE }}>
           <div className="rd-hero-photo-frame">
-            <img src={coatPhoto} alt={portfolio.personal.name}
-              fetchPriority="high" decoding="async" width={760} height={988} />
+            <img src={heroPhoto} alt={portfolio.personal.name}
+              fetchPriority="high" decoding="async" width={1000} height={750} />
             <span className="rd-hero-photo-shine" aria-hidden="true" />
           </div>
-          <span className="rd-hero-chip rd-hero-chip-1" aria-hidden="true">Web · AI · Cloud</span>
-          <span className="rd-hero-chip rd-hero-chip-2" aria-hidden="true">
-            <i /> 2 projects live now
-          </span>
-          <span className="rd-hero-chip rd-hero-chip-3" aria-hidden="true">CGPA 9.55</span>
         </motion.figure>
       </div>
     </section>
