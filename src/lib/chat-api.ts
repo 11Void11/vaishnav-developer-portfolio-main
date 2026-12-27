@@ -287,8 +287,15 @@ export async function handleChatRequest(
   }
 
   try {
-    const geminiResponse = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+    let geminiResponse: Response | undefined;
+    for (const model of [
+      "gemini-2.5-flash",
+      "gemini-2.0-flash",
+      "gemini-flash-latest",
+      "gemini-1.5-flash",
+    ]) {
+      geminiResponse = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
       {
         method: "POST",
         headers: {
@@ -303,12 +310,19 @@ export async function handleChatRequest(
           })),
           generationConfig: { temperature: 0.7, maxOutputTokens: 800 },
         }),
-        signal: AbortSignal.timeout(25000),
-      },
-    );
+          signal: AbortSignal.timeout(25000),
+        },
+      );
+      if (geminiResponse.ok) break;
+      console.error(
+        "Gemini model",
+        model,
+        "returned HTTP status:",
+        geminiResponse.status,
+      );
+    }
 
-    if (!geminiResponse.ok) {
-      console.error("Gemini API returned HTTP status:", geminiResponse.status);
+    if (!geminiResponse || !geminiResponse.ok) {
       return jsonResponse(
         { error: "I couldn't generate a reply. Please try again." },
         502,
