@@ -3391,3 +3391,36 @@ html, body { overflow-x: clip; max-width: 100%; }
   .rd-buildup-sticky { padding-top: 26px; }
   .rd-hero { padding-bottom: 34px; }
 }
+
+/* ── v4.2: small phone chat, no hero hover, build-up fits ── */
+.rd-hero-photo:hover .rd-hero-photo-frame,
+.rd-hero-photo:hover .rd-hero-photo-frame img,
+.rd-hero-photo-frame:hover,
+.rd-hero-photo-frame:hover img { transform: none !important; }
+.rd-hero-photo-shine { display: none !important; }
+
+@media (max-width: 900px) {
+  .rd-buildup-sticky {
+    top: 60px; height: calc(100svh - 60px);
+    align-items: flex-start; padding: 14px 0 18px;
+  }
+  .rd-buildup .rd-section-title { font-size: 30px; margin-bottom: 6px; }
+  .rd-buildup-detail { padding: 12px 14px; margin-top: 10px; }
+  .rd-buildup-detail p { -webkit-line-clamp: 2; }
+  .rd-buildup-slab { padding: 11px 16px; }
+  .rd-buildup-slab-title { font-size: 17px; }
+  .rd-buildup-stack { gap: 7px; }
+}
+@media (max-width: 640px) {
+  .rd-chat-panel {
+    left: auto; right: 14px;
+    width: min(330px, calc(100vw - 28px));
+    height: min(430px, 58svh);
+    max-height: 58svh;
+    bottom: 80px; border-radius: 18px;
+  }
+  .rd-chat-head { padding: 12px 14px; }
+  .rd-chat-messages { padding: 12px; gap: 10px; }
+  .rd-chat-msg { font-size: 14px; padding: 10px 12px; }
+  .rd-chat-input-row { padding: 10px 12px; }
+}
