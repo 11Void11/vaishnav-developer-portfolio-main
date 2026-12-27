@@ -2,6 +2,8 @@ import { portfolio } from "../data/portfolio";
 
 type ChatEnvironment = {
   GEMINI_API_KEY?: string;
+  GROQ_API_KEY?: string;
+  OPENROUTER_API_KEY?: string;
 };
 
 type ChatMessage = {
@@ -170,7 +172,61 @@ export async function handleChatRequest(
     return jsonResponse({ error: "Message history is too large." }, 413);
   }
 
-  const apiKey = (env as ChatEnvironment | undefined)?.GEMINI_API_KEY;
+  const chatEnv = env as ChatEnvironment | undefined;
+  const apiKey = chatEnv?.GEMINI_API_KEY;
+
+  /* Free-key providers (Groq / OpenRouter): add either secret in
+     Cloudflare and the chatbot uses it automatically. */
+  const freeKeyProvider = chatEnv?.GROQ_API_KEY
+    ? {
+        url: "https://api.groq.com/openai/v1/chat/completions",
+        key: chatEnv.GROQ_API_KEY,
+        model: "llama-3.3-70b-versatile",
+      }
+    : chatEnv?.OPENROUTER_API_KEY
+      ? {
+          url: "https://openrouter.ai/api/v1/chat/completions",
+          key: chatEnv.OPENROUTER_API_KEY,
+          model: "meta-llama/llama-3.3-70b-instruct:free",
+        }
+      : undefined;
+
+  if (!apiKey && freeKeyProvider) {
+    try {
+      const providerResponse = await fetch(freeKeyProvider.url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${freeKeyProvider.key}`,
+        },
+        body: JSON.stringify({
+          model: freeKeyProvider.model,
+          messages: [
+            { role: "system", content: SYSTEM_INSTRUCTION },
+            ...messages.map((message) => ({
+              role: message.role,
+              content: message.content.trim(),
+            })),
+          ],
+        }),
+        signal: AbortSignal.timeout(25000),
+      });
+      if (providerResponse.ok) {
+        const providerResult = (await providerResponse.json()) as {
+          choices?: Array<{ message?: { content?: string } }>;
+        };
+        const providerAnswer =
+          providerResult.choices?.[0]?.message?.content?.trim();
+        if (providerAnswer) return jsonResponse({ reply: providerAnswer });
+      }
+      console.error("Free-key chat API status:", providerResponse.status);
+    } catch (error) {
+      console.error(
+        "Free-key chat request failed:",
+        error instanceof Error ? error.message : "Unknown error",
+      );
+    }
+  }
 
   /* Free AI fallback (Pollinations, no API key needed) so the chatbot
      answers properly even before a GEMINI_API_KEY secret is added.
