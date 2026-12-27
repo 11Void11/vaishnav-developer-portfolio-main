@@ -172,8 +172,29 @@ export async function handleChatRequest(
     return jsonResponse({ error: "Message history is too large." }, 413);
   }
 
-  const chatEnv = env as ChatEnvironment | undefined;
-  const apiKey = chatEnv?.GEMINI_API_KEY;
+  /* Worker secrets can arrive via the fetch env, process.env
+     (nodejs_compat), or cloudflare:workers depending on the runtime
+     preset — check all three so an existing secret is never missed. */
+  let workerEnv: ChatEnvironment | undefined;
+  try {
+    // @ts-expect-error cloudflare:workers is provided by the Worker runtime
+    const cf = (await import("cloudflare:workers")) as {
+      env?: ChatEnvironment;
+    };
+    workerEnv = cf.env;
+  } catch {
+    /* not running on Cloudflare */
+  }
+  const processEnv =
+    typeof process !== "undefined"
+      ? (process.env as ChatEnvironment)
+      : undefined;
+  const chatEnv: ChatEnvironment = {
+    ...(env as ChatEnvironment | undefined),
+    ...processEnv,
+    ...workerEnv,
+  };
+  const apiKey = chatEnv.GEMINI_API_KEY;
 
   /* Free-key providers (Groq / OpenRouter): add either secret in
      Cloudflare and the chatbot uses it automatically. */
@@ -267,7 +288,7 @@ export async function handleChatRequest(
 
   try {
     const geminiResponse = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
       {
         method: "POST",
         headers: {
@@ -275,9 +296,12 @@ export async function handleChatRequest(
           "x-goog-api-key": apiKey,
         },
         body: JSON.stringify({
-          model: "gemini-3.8-flash",
-          store: false,
-          input: `${SYSTEM_INSTRUCTION}\n\nCONVERSATION:\n${conversation}\n\nAssistant:`,
+          systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+          contents: messages.map((message) => ({
+            role: message.role === "assistant" ? "model" : "user",
+            parts: [{ text: message.content.trim() }],
+          })),
+          generationConfig: { temperature: 0.7, maxOutputTokens: 800 },
         }),
         signal: AbortSignal.timeout(25000),
       },
@@ -292,20 +316,13 @@ export async function handleChatRequest(
     }
 
     const result = (await geminiResponse.json()) as {
-      steps?: Array<{
-        type?: string;
-        content?: Array<{
-          type?: string;
-          text?: string;
-        }>;
+      candidates?: Array<{
+        content?: { parts?: Array<{ text?: string }> };
       }>;
     };
 
-    const answer = result.steps
-      ?.filter((step) => step.type === "model_output")
-      .flatMap((step) => step.content ?? [])
-      .filter((item) => item.type === "text" && typeof item.text === "string")
-      .map((item) => item.text)
+    const answer = result.candidates?.[0]?.content?.parts
+      ?.map((part) => part.text ?? "")
       .join("\n")
       .trim();
 
