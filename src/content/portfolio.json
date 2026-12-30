@@ -189,6 +189,72 @@
       "title": "ClearPitch — Smog-Aware Cricket Practice Planner"
     },
     {
+      "architecture": "An n8n event pipeline validates and normalises incoming events, routes V2I hazards and V2V incidents through separate branches with conditional logic, and delivers formatted Telegram notifications. ESP-NOW and local Wi-Fi are the explored vehicle-side links; a rover platform carries the hardware side.",
+      "badge": "Safety prototype",
+      "category": "Event-Driven Systems",
+      "description": "A vehicle-safety proof of concept: road-hazard (V2I) and vehicle-incident (V2V) events are validated, normalised, routed through separate branches, and delivered as human-readable Telegram alerts.",
+      "headline": "Warn drivers before the fog does.",
+      "highlights": [
+        "Separate V2I and V2V event branches with conditional routing",
+        "Validation and normalisation before anything alerts",
+        "Two sample Telegram notifications delivered end-to-end",
+        "Rover platform for the hardware side of the loop"
+      ],
+      "id": "drivenet",
+      "image": "drivenet",
+      "imageAlt": "Drive.Net rover platform with V2V/V2I safety workflow",
+      "links": {
+        "live": "",
+        "repo": "",
+        "video": ""
+      },
+      "problem": "On foggy hill roads, the car ahead knows about the hazard seconds before you do. That warning needs a path from sensor to driver that is fast and doesn't cry wolf.",
+      "status": "Vehicle-to-vehicle and vehicle-to-infrastructure alerts in one workflow — cars and roadside units share hazard warnings before a driver can see the danger.",
+      "tab": "Blind mountain roads",
+      "technologies": [
+        "C/C++",
+        "n8n",
+        "Telegram Bot API",
+        "ESP-NOW",
+        "Wi-Fi",
+        "Event-Driven Design"
+      ],
+      "title": "Drive.Net — Intelligent V2V/V2I Safety Network"
+    },
+    {
+      "architecture": "ESP32 sensing into Blynk Cloud, n8n workflows for routing and escalation, SOP retrieval with RAG analysis for the response, and Twilio alerts to the people who can act. Built as a group project; my focus was the monitoring and automation chain.",
+      "badge": "Group project",
+      "category": "Intelligent Automation",
+      "description": "Monitoring and fault response for rural microgrids: sensor webhooks feed power calculations and temperature routing, a RAG layer pulls the right standard operating procedure, and alerts go out before a small fault becomes an outage.",
+      "headline": "Spot faults early. Respond automatically.",
+      "highlights": [
+        "Real-time monitoring architecture, sensor to dashboard",
+        "SOP retrieval so the alert carries its own instructions",
+        "Automated escalation via Twilio",
+        "Remote response instead of waiting for a site visit"
+      ],
+      "id": "smart-grid",
+      "image": "microgrid",
+      "imageAlt": "Microgrid monitoring workflow: webhook, routing, SOP retrieval, alerts",
+      "links": {
+        "live": "",
+        "repo": "",
+        "video": ""
+      },
+      "problem": "Rural microgrids fail quietly. By the time someone notices, a tripped feeder has been down for hours and nobody knows which procedure applies.",
+      "status": "A grid that reacts instead of just reporting — demand, generation, and faults coordinated by AI in one control loop.",
+      "tab": "Unstable rural grids",
+      "technologies": [
+        "Python",
+        "Machine Learning",
+        "ESP32",
+        "Blynk Cloud",
+        "n8n",
+        "Twilio"
+      ],
+      "title": "AI-Powered Smart Grid Monitoring & Self-Healing System"
+    },
+    {
       "architecture": "Custom hash table for storage, per-key TTL with lazy + active expiry, append-style disk persistence for recovery, and a single-threaded TCP event loop built on select() so many clients share one process without threads fighting over the table.",
       "badge": "Built from scratch",
       "category": "Systems Programming",
@@ -254,39 +320,6 @@
       "title": "Industrial Fault Diagnosis via Explainable RAG"
     },
     {
-      "architecture": "An n8n event pipeline validates and normalises incoming events, routes V2I hazards and V2V incidents through separate branches with conditional logic, and delivers formatted Telegram notifications. ESP-NOW and local Wi-Fi are the explored vehicle-side links; a rover platform carries the hardware side.",
-      "badge": "Safety prototype",
-      "category": "Event-Driven Systems",
-      "description": "A vehicle-safety proof of concept: road-hazard (V2I) and vehicle-incident (V2V) events are validated, normalised, routed through separate branches, and delivered as human-readable Telegram alerts.",
-      "headline": "Warn drivers before the fog does.",
-      "highlights": [
-        "Separate V2I and V2V event branches with conditional routing",
-        "Validation and normalisation before anything alerts",
-        "Two sample Telegram notifications delivered end-to-end",
-        "Rover platform for the hardware side of the loop"
-      ],
-      "id": "drivenet",
-      "image": "drivenet",
-      "imageAlt": "Drive.Net rover platform with V2V/V2I safety workflow",
-      "links": {
-        "live": "",
-        "repo": "",
-        "video": ""
-      },
-      "problem": "On foggy hill roads, the car ahead knows about the hazard seconds before you do. That warning needs a path from sensor to driver that is fast and doesn't cry wolf.",
-      "status": "Vehicle-to-vehicle and vehicle-to-infrastructure alerts in one workflow — cars and roadside units share hazard warnings before a driver can see the danger.",
-      "tab": "Blind mountain roads",
-      "technologies": [
-        "C/C++",
-        "n8n",
-        "Telegram Bot API",
-        "ESP-NOW",
-        "Wi-Fi",
-        "Event-Driven Design"
-      ],
-      "title": "Drive.Net — Intelligent V2V/V2I Safety Network"
-    },
-    {
       "architecture": "Connected energy monitoring over Wi-Fi/Bluetooth with Blynk Cloud dashboards, n8n automation for alerts, and predictive fault-detection work in progress. The public site presents the system: solar integration, smart storage, fast charging targets, AI optimisation, safety and remote monitoring.",
       "badge": "Ongoing research",
       "category": "Undergraduate Research",
@@ -318,39 +351,6 @@
         "AI / ML"
       ],
       "title": "VASNOVA — Smart EV Solar Charging & Energy Monitoring"
-    },
-    {
-      "architecture": "ESP32 sensing into Blynk Cloud, n8n workflows for routing and escalation, SOP retrieval with RAG analysis for the response, and Twilio alerts to the people who can act. Built as a group project; my focus was the monitoring and automation chain.",
-      "badge": "Group project",
-      "category": "Intelligent Automation",
-      "description": "Monitoring and fault response for rural microgrids: sensor webhooks feed power calculations and temperature routing, a RAG layer pulls the right standard operating procedure, and alerts go out before a small fault becomes an outage.",
-      "headline": "Spot faults early. Respond automatically.",
-      "highlights": [
-        "Real-time monitoring architecture, sensor to dashboard",
-        "SOP retrieval so the alert carries its own instructions",
-        "Automated escalation via Twilio",
-        "Remote response instead of waiting for a site visit"
-      ],
-      "id": "smart-grid",
-      "image": "microgrid",
-      "imageAlt": "Microgrid monitoring workflow: webhook, routing, SOP retrieval, alerts",
-      "links": {
-        "live": "",
-        "repo": "",
-        "video": ""
-      },
-      "problem": "Rural microgrids fail quietly. By the time someone notices, a tripped feeder has been down for hours and nobody knows which procedure applies.",
-      "status": "A grid that reacts instead of just reporting — demand, generation, and faults coordinated by AI in one control loop.",
-      "tab": "Unstable rural grids",
-      "technologies": [
-        "Python",
-        "Machine Learning",
-        "ESP32",
-        "Blynk Cloud",
-        "n8n",
-        "Twilio"
-      ],
-      "title": "AI-Powered Smart Grid Monitoring & Self-Healing System"
     },
     {
       "architecture": "Automated LTspice simulation generates I–V curves at scale, a processing pipeline cleans and featurises them, and a TensorFlow model learns the boundary between BJT and FET behaviour.",
