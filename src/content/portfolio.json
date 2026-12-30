@@ -238,7 +238,7 @@
       "imageAlt": "Microgrid monitoring workflow: webhook, routing, SOP retrieval, alerts",
       "links": {
         "live": "",
-        "repo": "",
+        "repo": "https://github.com/11Void11/ENERLYTICS-MAIN",
         "video": ""
       },
       "problem": "Rural microgrids fail quietly. By the time someone notices, a tripped feeder has been down for hours and nobody knows which procedure applies.",
