@@ -204,8 +204,8 @@
       "image": "drivenet",
       "imageAlt": "Drive.Net rover platform with V2V/V2I safety workflow",
       "links": {
-        "live": "",
-        "repo": "",
+        "live": "https://github.com/11Void11/DRIVE.NET/releases/download/v1.0.0/Drive.Net.apk",
+        "repo": "https://github.com/11Void11/DRIVE.NET",
         "video": ""
       },
       "problem": "On foggy hill roads, the car ahead knows about the hazard seconds before you do. That warning needs a path from sensor to driver that is fast and doesn't cry wolf.",
@@ -271,7 +271,7 @@
       "imageAlt": "In-memory key-value store architecture: hash table, TTL, persistence, TCP",
       "links": {
         "live": "",
-        "repo": "",
+        "repo": "https://github.com/11Void11/cpp-redis-server",
         "video": ""
       },
       "problem": "Databases are easy to use and hard to understand. I wanted to know exactly what happens between a SET command arriving on a socket and the value surviving a restart.",
